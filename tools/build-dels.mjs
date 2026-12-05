@@ -4,8 +4,9 @@
 import fs from "node:fs";
 import crypto from "node:crypto";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 
-const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const P = (...a) => path.join(root, ...a);
 const rd = (f) => fs.readFileSync(P(f), "utf8");
 let s = rd("index.html");
@@ -25,7 +26,7 @@ function cut(start, end, to, label) { // remplace de start (inclus) à end (excl
 cut('<meta charset="utf-8">', "<style>", rd("dels/src/head.html"), "head");
 
 // 2. Bandeau DELS à la place du bandeau public
-const fav = rd("favicon.svg");
+const fav = rd("dels/src/marque-ls.svg");
 const [bld, ls] = [...fav.matchAll(/<path[^>]*\sd="([^"]+)"/g)].map((m) => m[1]);
 const mark = `<svg viewBox="0 0 1780 1780"><path fill="#B4532A" fill-opacity=".9" fill-rule="evenodd" d="${bld}"/><path fill="#202F27" fill-rule="evenodd" d="${ls}"/></svg>`;
 const s0 = s.indexOf('<header class="brand">'), s1 = s.indexOf("</header>", s0) + "</header>".length;
